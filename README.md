@@ -54,3 +54,13 @@ It:
 - can also run manually
 - generates the page first
 - only deploys if generation succeeds
+- records a successful publish at most once every 30 days on the dedicated
+  `publish-heartbeat` branch, using the workflow's built-in token
+
+The heartbeat is separate from the Pages deployment and never pushes to the
+protected `main` branch. This replaces the previous attempt to commit the
+rendered index to `main`, which was rejected by required PR checks. The Pages
+artifact remains the published site. A failed heartbeat push fails the job
+rather than masquerading as a no-change result. GitHub's 60-day inactivity
+policy describes repository activity; verify the heartbeat results and the
+schedule's active state after deployment.
